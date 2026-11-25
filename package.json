@@ -1,0 +1,21 @@
+{
+  "name": "lk-voice-ai",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "download-files": "tsx index.ts download-files",
+    "dev": "tsx index.ts dev",
+    "start": "tsx index.ts start"
+  },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.5.0",
+    "@livekit/agents": "^1.9.5",
+    "@livekit/plugins-ai-coustics": "^0.3.5",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
