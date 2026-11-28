@@ -17,7 +17,7 @@ import { readFile } from "node:fs/promises";
 import { createAgent } from "./agent";
 import { hangUpAfterCurrentSpeech, makeTools } from "./tools";
 import { GOOD_DEAL_THRESHOLD } from "./shared/deal";
-import { MODELS, getVariant } from "./shared/experiment";
+import { MODELS, getVariant, loggedVariant } from "./shared/experiment";
 import { callSummary, closeCall, startCall } from "./log";
 import type { Product } from "./types";
 
@@ -53,13 +53,17 @@ export default defineAgent({
       enableEvents: true,
     });
 
-    const variant = await getVariant(flagsmith, callId);
-    console.log(`call ${callId}: variant=${variant} model=${MODELS[variant]}`);
+    const assigned = await getVariant(flagsmith, callId);
+    const { variant, source } = assigned;
+    const inExperiment = source === "flagsmith";
+    console.log(
+      `call ${callId}: variant=${variant} source=${source} model=${MODELS[variant]}`,
+    );
 
     startCall({
       callId,
       listingId: product.id,
-      variant,
+      variant: loggedVariant(assigned),
       model: MODELS[variant],
       caller,
     });
@@ -91,6 +95,8 @@ export default defineAgent({
       }
     };
 
+    // Built from the call's in-memory record (callSummary), the same record
+    // closeCall later writes to calls.jsonl.
     const publishCallSummary = async () => {
       const summary = callSummary(callId, GOOD_DEAL_THRESHOLD);
       if (!summary || !ctx.room.isConnected) return;
@@ -159,6 +165,7 @@ export default defineAgent({
           hangUp,
           flagsmith,
           publishDealOutcome,
+          inExperiment,
         ),
         onLeakedEndCall: ({ spoke }) =>
           hangUpAfterCurrentSpeech(session, hangUp, spoke),

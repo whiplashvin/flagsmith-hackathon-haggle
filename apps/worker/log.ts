@@ -65,17 +65,19 @@ export function startCall(c: {
 /**
  * Records the deal and decides which Flagsmith events it earns. The caller
  * sends exactly the events returned, so calls.jsonl, Flagsmith and the call
- * summary all come from this one decision.
+ * summary all come from this one decision. A call outside the experiment
+ * (kill switch, fallback) earns none.
  */
 export function recordDeal(
   callId: string,
   price: number,
   listPrice: number,
   goodDealThreshold: number,
+  inExperiment: boolean,
 ): DealEvents {
   const events: DealEvents = {
-    deal_closed: true,
-    good_deal: price / listPrice >= goodDealThreshold,
+    deal_closed: inExperiment,
+    good_deal: inExperiment && price / listPrice >= goodDealThreshold,
   };
   const rec = active.get(callId);
   if (rec) {

@@ -9,7 +9,9 @@ import { sellerInstructions } from "../../worker/shared/prompt";
 import {
   MODELS,
   getVariant,
-  type Variant,
+  loggedVariant,
+  type LoggedVariant,
+  type VariantSource,
 } from "../../worker/shared/experiment";
 import {
   END_CALL,
@@ -48,7 +50,9 @@ export type EndReason =
 
 export type SessionResult = {
   id: string;
-  variant: Variant;
+  /** As logged in calls.jsonl: cheap, strong, killswitch or fallback. */
+  variant: LoggedVariant;
+  source: VariantSource;
   model: string;
   listing_id: string;
   title: string;
@@ -103,7 +107,8 @@ export async function runSession(opts: {
   const instructions = sellerInstructions(product);
   const buyerPrompt = buyerInstructions(product, persona, budget);
 
-  let variant: Variant = "cheap";
+  let variant: LoggedVariant = "fallback";
+  let source: VariantSource = "fallback";
   let model: string = MODELS.cheap;
   let sellerTurns = 0;
   let buyerTurns = 0;
@@ -178,7 +183,13 @@ export async function runSession(opts: {
           } else if (typeof price !== "number" || !Number.isFinite(price)) {
             output = "Error: price must be a number.";
           } else {
-            const res = finalizeDeal({ product, callId: id, price, flagsmith });
+            const res = finalizeDeal({
+              product,
+              callId: id,
+              price,
+              flagsmith,
+              inExperiment: source === "flagsmith",
+            });
             if (res.ok) {
               dealDone = true;
               dealNow = true;
@@ -241,8 +252,13 @@ export async function runSession(opts: {
   };
 
   try {
-    variant = await getVariant(flagsmith, id);
-    model = MODELS[variant];
+    const assigned = await getVariant(flagsmith, id);
+    source = assigned.source;
+    variant = loggedVariant(assigned);
+    model = MODELS[assigned.variant];
+    console.log(
+      `call ${id}: variant=${assigned.variant} source=${source} model=${model}`,
+    );
     startCall({
       callId: id,
       listingId: product.id,
@@ -293,6 +309,7 @@ export async function runSession(opts: {
   const result: SessionResult = {
     id,
     variant,
+    source,
     model,
     listing_id: product.id,
     title: product.public.title,

@@ -28,11 +28,14 @@ export function finalizeDeal({
   callId,
   price,
   flagsmith,
+  inExperiment,
 }: {
   product: Product;
   callId: string;
   price: number;
   flagsmith: Flagsmith;
+  /** False for kill-switch and fallback calls: no Flagsmith events are sent. */
+  inExperiment: boolean;
 }): { ok: false } | { ok: true; events: DealEvents } {
   if (price < product.private.floor_price) return { ok: false };
   const events = recordDeal(
@@ -40,6 +43,7 @@ export function finalizeDeal({
     price,
     product.public.list_price,
     GOOD_DEAL_THRESHOLD,
+    inExperiment,
   );
   if (events.deal_closed) {
     flagsmith.trackEvent("deal_closed", {

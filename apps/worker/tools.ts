@@ -94,6 +94,7 @@ export function makeTools(
   hangUp: () => Promise<void>,
   flagsmith: Flagsmith,
   publishDealOutcome: (price: number) => Promise<void>,
+  inExperiment: boolean,
 ) {
   let dealDone = false;
 
@@ -106,7 +107,13 @@ export function makeTools(
 
       execute: async ({ price }, { ctx }) => {
         if (dealDone) return FINALIZE_DEAL_RESULT.alreadyDone;
-        const result = finalizeDeal({ product, callId, price, flagsmith });
+        const result = finalizeDeal({
+          product,
+          callId,
+          price,
+          flagsmith,
+          inExperiment,
+        });
         if (!result.ok) return FINALIZE_DEAL_RESULT.belowFloor;
         dealDone = true;
         await publishDealOutcome(price);

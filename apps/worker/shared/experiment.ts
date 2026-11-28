@@ -7,23 +7,44 @@ export const MODELS = {
 export type Variant = keyof typeof MODELS;
 
 /**
+ * Where the variant came from. Only "flagsmith" calls are in the experiment;
+ * "killswitch" and "fallback" calls use the cheap model, send no Flagsmith
+ * events and are logged under their source instead of a variant.
+ */
+export type VariantSource = "flagsmith" | "killswitch" | "fallback";
+
+export type VariantResult = { variant: Variant; source: VariantSource };
+
+/** What calls.jsonl and the call summary record as the call's variant. */
+export type LoggedVariant = Variant | "killswitch" | "fallback";
+
+export const loggedVariant = ({ variant, source }: VariantResult): LoggedVariant =>
+  source === "flagsmith" ? variant : source;
+
+/**
  * Flagsmith decides the variant for this identifier (and records the
- * exposure). Falls back to "cheap" if Flagsmith fails or returns anything else.
+ * exposure). A disabled flag is the kill switch. An error, a missing flag
+ * (Flagsmith's default flag) or any other value is a fallback.
  */
 export async function getVariant(
   flagsmith: Flagsmith,
   identifier: string,
-): Promise<Variant> {
-  let variant: Variant = "cheap";
+): Promise<VariantResult> {
   try {
     const flag = await flagsmith.getExperimentFlag(
       "negotiator_model",
       identifier,
     );
-    if (flag?.value === "cheap" || flag?.value === "strong")
-      variant = flag.value;
+    if (!flag.isDefault && flag.enabled === false) {
+      console.log("kill switch: negotiator_model disabled, using cheap");
+      return { variant: "cheap", source: "killswitch" };
+    }
+    if (flag.enabled && (flag.value === "cheap" || flag.value === "strong")) {
+      return { variant: flag.value, source: "flagsmith" };
+    }
+    console.error("Flagsmith returned an unexpected negotiator_model, using cheap");
   } catch (err) {
     console.error("Flagsmith failed, using cheap:", err);
   }
-  return variant;
+  return { variant: "cheap", source: "fallback" };
 }

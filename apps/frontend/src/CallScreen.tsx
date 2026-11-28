@@ -900,6 +900,18 @@ function useFlag(ms = 1500) {
   return [on, flash] as const;
 }
 
+/** Kill-switch and fallback calls use the cheap model but aren't in the experiment. */
+const outsideExperiment = (variant: string) =>
+  variant === "killswitch" || variant === "fallback";
+
+/** "killswitch" -> "off (kill switch)", "fallback" -> "unavailable (fallback)". */
+const variantLabel = (variant: string) =>
+  variant === "killswitch"
+    ? "off (kill switch)"
+    : variant === "fallback"
+      ? "unavailable (fallback)"
+      : variant;
+
 /** The "Behind this call" card: revealed only on the "Call ended" screen. */
 function BehindThisCall({ summary }: { summary: CallSummary | null }) {
   const [copied, flash] = useFlag();
@@ -921,7 +933,7 @@ function BehindThisCall({ summary }: { summary: CallSummary | null }) {
           <div className={`${row} border-b border-divider`}>
             <span className={`${label} text-text-3`}>Flagsmith variant</span>
             <span>
-              <span className="font-medium">{summary.variant}</span>
+              <span className="font-medium">{variantLabel(summary.variant)}</span>
               <span className="text-text-3"> · </span>
               {modelName(summary.model)}
             </span>
@@ -962,7 +974,11 @@ function BehindThisCall({ summary }: { summary: CallSummary | null }) {
                   )}
               </span>
             ) : (
-              <span className="text-text-2">No events sent: no deal was closed.</span>
+              <span className="text-text-2">
+                {outsideExperiment(summary.variant)
+                  ? "No events sent: this call wasn't part of the experiment."
+                  : "No events sent: no deal was closed."}
+              </span>
             )}
           </div>
         </div>
