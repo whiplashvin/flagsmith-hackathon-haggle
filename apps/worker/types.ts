@@ -12,6 +12,7 @@ type Product = {
     warranty: string;
     reason_for_selling: string;
     list_price: number;
+    listed_at: string;
   };
   private: {
     floor_price: number;

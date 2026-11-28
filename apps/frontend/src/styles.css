@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/*
+ * Theme: the single source of truth for colour, spacing, radius, type and
+ * motion timing. Tailwind's default palette, radii and shadows are cleared
+ * (`initial`) so components can only use these tokens. Every token is also
+ * emitted as a CSS variable on :root (e.g. var(--color-accent)).
+ */
+@theme {
+  /* Colour: neutrals plus one accent. */
+  --color-*: initial;
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-subtle: #f6f8fa;
+  --color-text: #1f2328;
+  --color-text-2: #57606a;
+  --color-text-3: #8c959f;
+  --color-grid: #eaecef;
+  --color-divider: #eef0f2;
+  --color-border: #d8dee4;
+  --color-border-strong: #afb8c1;
+  --color-accent: #3e5c8a;
+  --color-accent-hover: #34507a;
+  --color-accent-soft: #edf1f7;
+  --color-on-accent: #ffffff;
+  /* Brand colour: primary buttons and the hero keyword bands.
+     Slate blue, two shades lighter than the accent (#3e5c8a), with white text. */
+  --color-button: #5a7bad;
+  --color-button-hover: #4e6e9f;
+  --color-on-button: #ffffff;
+
+  /* Type: sans for text, mono for labels, prices, timers and tags. */
+  --font-*: initial;
+  /* Roboto Mono trial, used for everything. To revert: use the two Geist
+     lines below (and the Geist link in index.html). */
+  --font-sans: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif; */
+  /* --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; */
+
+  /* Spacing: every p-*, m-*, gap-* is a multiple of this base. */
+  --spacing: 4px;
+  --grid-size: 32px;
+
+  /* Radius: square-ish. */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  /* No shadows anywhere: depth comes from 1px borders. */
+  --shadow-*: initial;
+
+  /* Motion: quick ease-out. JS animations use the same values (motion.ts). */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-breathe: breathe 1.6s ease-in-out infinite;
+  --animate-online: online 2s ease-out infinite;
+}
+
+/* A soft ring in the brand colour that expands from the "online" dot and fades. */
+@keyframes online {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-button) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-button) 0%, transparent);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Engineering-paper background: thin vertical and horizontal lines. */
+@utility grid-paper {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: -1px -1px;
+}
+
+/*
+ * A small light falling down one vertical grid line (see GridLights.tsx):
+ * a 1px streak in the accent colour that fades out towards its tail, with a
+ * tiny soft glow at its head.
+ */
+.grid-light {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, transparent, var(--color-accent));
+  opacity: 0.35;
+  animation-name: grid-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  will-change: transform;
+}
+
+.grid-light::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 5px 1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+@keyframes grid-fall {
+  from {
+    transform: translateY(-120px);
+  }
+  to {
+    transform: translateY(calc(100vh + 120px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-light {
+    display: none;
+  }
+}
+
+/* Small mono uppercase tag: BIKE, ASKING, LIVE TRANSCRIPT. */
+@utility tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    /* Always reserve the scrollbar's space, so the page doesn't shift sideways
+       when content (e.g. an opening list row) makes it taller than the window. */
+    scrollbar-gutter: stable;
+    /* No scroll anchoring: when a list row grows or shrinks, the browser would
+       otherwise scroll the page to compensate, jerking the whole layout. */
+    overflow-anchor: none;
+  }
+
+  body {
+    @apply bg-bg font-sans text-sm/6 text-text antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}

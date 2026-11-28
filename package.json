@@ -1,21 +1,31 @@
 {
-  "name": "lk-voice-ai",
-  "type": "module",
+  "name": "lk-voice-ai-monorepo",
   "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "download-files": "tsx index.ts download-files",
-    "dev": "tsx index.ts dev",
-    "start": "tsx index.ts start"
+    "dev": "concurrently --names worker,backend,frontend --prefix-colors blue,magenta,green \"npm:dev:worker\" \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:worker": "npm run dev -w apps/worker",
+    "dev:backend": "npm run dev -w apps/backend",
+    "dev:frontend": "npm run dev -w apps/frontend",
+    "sim": "npm run sim -w apps/sim --"
   },
-  "dependencies": {
-    "@flagsmith/nodejs": "^9.5.0",
-    "@livekit/agents": "^1.9.5",
-    "@livekit/plugins-ai-coustics": "^0.3.5",
-    "dotenv": "^18.0.10"
+  "overrides": {
+    "@livekit/agents": {
+      ".": "1.9.5",
+      "@livekit/protocol": "1.54.0",
+      "livekit-server-sdk": {
+        ".": "2.19.3",
+        "@livekit/protocol": "1.53.0"
+      }
+    },
+    "@livekit/rtc-node": "1.2.2",
+    "@livekit/rtc-ffi-bindings": "0.13.2",
+    "@livekit/local-inference": "0.2.7",
+    "@livekit/blingfire": "1.2.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "concurrently": "^9.2.5"
   }
 }

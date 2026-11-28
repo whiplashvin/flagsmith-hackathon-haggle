@@ -1,0 +1,374 @@
+{
+  "currency": "INR",
+  "listings": [
+    {
+      "id": "lst_001",
+      "public": {
+        "title": "Bajaj Pulsar 150 (2021)",
+        "category": "bike",
+        "description": "Single owner, 18,000 km, regularly serviced at the authorised centre. New rear tyre fitted last month.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2021,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Moving to another city",
+        "list_price": 72000,
+        "listed_at": "2026-11-02"
+      },
+      "private": {
+        "floor_price": 62000,
+        "extras_to_offer": [
+          "helmet included",
+          "free first service at local garage"
+        ],
+        "seller_notes": "Moving cities next month, prefers a quick sale."
+      }
+    },
+    {
+      "id": "lst_002",
+      "public": {
+        "title": "Apple iPhone 13, 128 GB",
+        "category": "phone",
+        "description": "Blue, 86% battery health, no scratches on screen, original box and cable.",
+        "condition": "very good",
+        "location": "Guwahati",
+        "year": 2022,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none, Apple warranty has ended",
+        "reason_for_selling": "Upgraded to a new phone",
+        "list_price": 38000,
+        "listed_at": "2026-11-12"
+      },
+      "private": {
+        "floor_price": 33000,
+        "extras_to_offer": [
+          "tempered glass and back cover"
+        ],
+        "seller_notes": "No urgency to sell."
+      }
+    },
+    {
+      "id": "lst_003",
+      "public": {
+        "title": "Apple MacBook Air M1 (8 GB / 256 GB)",
+        "category": "laptop",
+        "description": "Space grey, 210 battery cycles, minor scuff on the bottom panel, charger included.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2021,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Now using a laptop provided by work",
+        "list_price": 52000,
+        "listed_at": "2026-10-21"
+      },
+      "private": {
+        "floor_price": 45000,
+        "extras_to_offer": [
+          "laptop sleeve"
+        ],
+        "seller_notes": "Has had two lowball offers already, wants a fair price."
+      }
+    },
+    {
+      "id": "lst_004",
+      "public": {
+        "title": "Canon EOS 1500D with 18-55 mm lens",
+        "category": "camera",
+        "description": "Around 9,000 shutter count, includes 32 GB card and camera bag. Lens has no fungus or haze.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2020,
+        "owner": "first owner",
+        "bill_available": false,
+        "warranty": "none",
+        "reason_for_selling": "Rarely use it anymore",
+        "list_price": 26000,
+        "listed_at": "2026-10-28"
+      },
+      "private": {
+        "floor_price": 22000,
+        "extras_to_offer": [
+          "spare battery"
+        ],
+        "seller_notes": "Open to negotiation."
+      }
+    },
+    {
+      "id": "lst_005",
+      "public": {
+        "title": "Wooden study table with chair",
+        "category": "furniture",
+        "description": "Sheesham wood, 4 ft wide, two drawers, chair has a cushioned seat. Buyer arranges pickup.",
+        "condition": "very good",
+        "location": "Guwahati",
+        "year": 2022,
+        "owner": "first owner",
+        "bill_available": false,
+        "warranty": "none",
+        "reason_for_selling": "Moving to a furnished flat",
+        "list_price": 9000,
+        "listed_at": "2026-11-23"
+      },
+      "private": {
+        "floor_price": 7500,
+        "extras_to_offer": [
+          "help loading it into the vehicle"
+        ],
+        "seller_notes": "Needs it gone before the weekend."
+      }
+    },
+    {
+      "id": "lst_006",
+      "public": {
+        "title": "Royal Enfield Classic 350 (2020)",
+        "category": "bike",
+        "description": "Gunmetal grey, 21,500 km, BS6 model. Serviced every 5,000 km at the authorised Royal Enfield centre, new chain set at 18,000 km. Insurance valid till August.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2020,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Bought a car, hardly ride anymore",
+        "list_price": 135000,
+        "listed_at": "2026-11-18"
+      },
+      "private": {
+        "floor_price": 117000,
+        "extras_to_offer": [
+          "saddle bags and crash guard",
+          "transfer paperwork done by the seller"
+        ],
+        "seller_notes": "Not in a hurry at all. Will wait for the right buyer rather than drop the price quickly."
+      }
+    },
+    {
+      "id": "lst_007",
+      "public": {
+        "title": "Honda Shine 125 (2022)",
+        "category": "bike",
+        "description": "Black, 14,000 km, self start, drum brakes. Very good mileage, around 60 km per litre in the city. Minor scratch on the left side panel.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2022,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Upgrading to a bigger bike",
+        "list_price": 58000,
+        "listed_at": "2026-10-17"
+      },
+      "private": {
+        "floor_price": 49000,
+        "extras_to_offer": [
+          "new helmet",
+          "full tank of petrol"
+        ],
+        "seller_notes": "Has been listed for over a month and wants to close it this week; already paid the advance on the new bike."
+      }
+    },
+    {
+      "id": "lst_008",
+      "public": {
+        "title": "Samsung Galaxy S23, 128 GB",
+        "category": "phone",
+        "description": "Phantom black, 8 GB RAM, 91% battery health. Screen protector on since day one, no scratches. Box and charger included.",
+        "condition": "very good",
+        "location": "Guwahati",
+        "year": 2023,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none, Samsung warranty ended in March",
+        "reason_for_selling": "Switched to an iPhone for work",
+        "list_price": 38000,
+        "listed_at": "2026-11-21"
+      },
+      "private": {
+        "floor_price": 32000,
+        "extras_to_offer": [
+          "two back covers",
+          "25 W fast charger"
+        ],
+        "seller_notes": "Moderately keen to sell; would like it gone within a couple of weeks."
+      }
+    },
+    {
+      "id": "lst_009",
+      "public": {
+        "title": "OnePlus 11 5G, 16 GB / 256 GB",
+        "category": "phone",
+        "description": "Titan black, 88% battery health, 100 W charger in the box. Small dent on the frame near the power button, screen is perfect.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2023,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Got a new phone as a gift",
+        "list_price": 32000,
+        "listed_at": "2026-11-05"
+      },
+      "private": {
+        "floor_price": 28000,
+        "extras_to_offer": [
+          "tempered glass already applied",
+          "original case"
+        ],
+        "seller_notes": "No urgency; happy to keep it as a backup phone if the price isn't right."
+      }
+    },
+    {
+      "id": "lst_010",
+      "public": {
+        "title": "Dell XPS 13 9310 (i7, 16 GB / 512 GB)",
+        "category": "laptop",
+        "description": "11th gen Core i7, 13.4 inch full HD+ display, battery around 6 hours of normal use. Keyboard and screen are flawless, small scuff on the lid.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2021,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Moved to a desktop for work",
+        "list_price": 58000,
+        "listed_at": "2026-10-24"
+      },
+      "private": {
+        "floor_price": 49500,
+        "extras_to_offer": [
+          "USB-C hub",
+          "laptop sleeve"
+        ],
+        "seller_notes": "Wants a fair price; turned down a few lowball offers but is starting to want it sold."
+      }
+    },
+    {
+      "id": "lst_011",
+      "public": {
+        "title": "Lenovo ThinkPad E14 Gen 4 (i5, 16 GB / 512 GB)",
+        "category": "laptop",
+        "description": "12th gen Core i5, 14 inch full HD display, backlit keyboard, fingerprint reader. Used mainly for office work, no dents.",
+        "condition": "very good",
+        "location": "Guwahati",
+        "year": 2022,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Company gave me a new laptop",
+        "list_price": 38000,
+        "listed_at": "2026-11-14"
+      },
+      "private": {
+        "floor_price": 33000,
+        "extras_to_offer": [
+          "wireless mouse",
+          "laptop bag"
+        ],
+        "seller_notes": "Relocating at the end of the month and needs it sold before then."
+      }
+    },
+    {
+      "id": "lst_012",
+      "public": {
+        "title": "Sony Alpha a6100 with 16-50 mm lens",
+        "category": "camera",
+        "description": "Mirrorless, around 6,500 shutter count, flip screen, excellent autofocus. Lens is clean, no fungus or haze. Comes with box, charger and strap.",
+        "condition": "very good",
+        "location": "Guwahati",
+        "year": 2021,
+        "owner": "first owner",
+        "bill_available": true,
+        "warranty": "none",
+        "reason_for_selling": "Switched to shooting on my phone",
+        "list_price": 42000,
+        "listed_at": "2026-11-09"
+      },
+      "private": {
+        "floor_price": 36000,
+        "extras_to_offer": [
+          "64 GB SD card",
+          "extra battery"
+        ],
+        "seller_notes": "Not in a hurry; has had interest from two other people."
+      }
+    },
+    {
+      "id": "lst_013",
+      "public": {
+        "title": "Nikon D5600 with 18-55 mm lens",
+        "category": "camera",
+        "description": "Around 12,000 shutter count, touch flip screen, Wi-Fi and Bluetooth. Minor wear on the grip. Includes bag and 32 GB card.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2019,
+        "owner": "second owner",
+        "bill_available": false,
+        "warranty": "none",
+        "reason_for_selling": "Upgraded to a newer camera",
+        "list_price": 28000,
+        "listed_at": "2026-10-30"
+      },
+      "private": {
+        "floor_price": 23500,
+        "extras_to_offer": [
+          "lens hood and UV filter"
+        ],
+        "seller_notes": "Needs the money for the new camera's EMI, wants a quick sale."
+      }
+    },
+    {
+      "id": "lst_014",
+      "public": {
+        "title": "Three-seater fabric sofa",
+        "category": "furniture",
+        "description": "Grey fabric, wooden frame, about 6.5 ft long. Cushions are firm, no stains or tears. Buyer arranges pickup from the second floor.",
+        "condition": "good",
+        "location": "Guwahati",
+        "year": 2021,
+        "owner": "first owner",
+        "bill_available": false,
+        "warranty": "none",
+        "reason_for_selling": "Buying a sectional sofa",
+        "list_price": 16000,
+        "listed_at": "2026-11-25"
+      },
+      "private": {
+        "floor_price": 14000,
+        "extras_to_offer": [
+          "two matching cushions",
+          "help carrying it downstairs"
+        ],
+        "seller_notes": "New sofa arrives on Saturday, so this one must go by Friday."
+      }
+    },
+    {
+      "id": "lst_015",
+      "public": {
+        "title": "Sheesham wood bookshelf, five shelves",
+        "category": "furniture",
+        "description": "Solid sheesham, 5.5 ft tall and 2.5 ft wide, natural finish. Very sturdy, a few small marks on the side.",
+        "condition": "very good",
+        "location": "Guwahati",
+        "year": 2022,
+        "owner": "first owner",
+        "bill_available": false,
+        "warranty": "none",
+        "reason_for_selling": "Not enough space in the new flat",
+        "list_price": 7000,
+        "listed_at": "2026-11-16"
+      },
+      "private": {
+        "floor_price": 6000,
+        "extras_to_offer": [
+          "delivery within 5 km"
+        ],
+        "seller_notes": "Open to a reasonable offer, no rush."
+      }
+    }
+  ]
+}
