@@ -2,7 +2,7 @@ import type { Flagsmith } from "@flagsmith/nodejs";
 import { recordDeal, type DealEvents } from "../log";
 import type { Product } from "../types";
 
-export const GOOD_DEAL_THRESHOLD = 0.89; // provisional, finalise before the real run
+export const GOOD_DEAL_THRESHOLD = 0.89; // fixed before the experiment run
 
 export const FINALIZE_DEAL = {
   name: "finalize_deal",

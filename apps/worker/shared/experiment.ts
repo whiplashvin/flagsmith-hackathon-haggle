@@ -22,9 +22,10 @@ export const loggedVariant = ({ variant, source }: VariantResult): LoggedVariant
   source === "flagsmith" ? variant : source;
 
 /**
- * Flagsmith decides the variant for this identifier (and records the
- * exposure). A disabled flag is the kill switch. An error, a missing flag
- * (Flagsmith's default flag) or any other value is a fallback.
+ * Flagsmith decides the variant for this identifier. The SDK records the
+ * exposure only when the flag is enabled and the identity is enrolled.
+ * A disabled flag is the kill switch. An error, a missing flag (Flagsmith's
+ * default flag) or any other value is a fallback.
  */
 export async function getVariant(
   flagsmith: Flagsmith,

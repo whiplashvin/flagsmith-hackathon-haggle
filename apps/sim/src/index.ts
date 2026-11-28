@@ -78,6 +78,8 @@ console.log(
   `done: ${results.length} sessions, total ${usd(spent)}, per session ${usd(results.length ? spent / results.length : 0)}`,
 );
 console.log(`variant split: cheap ${by("cheap").length}, strong ${by("strong").length}`);
+const overBudget = results.filter((r) => r.end_reason === "over budget").length;
+console.log(`over budget: ${overBudget} (seller called finalize_deal above the buyer's budget)`);
 if (stoppedForBudget) console.log(`stopped starting new sessions: budget $${budgetUsd} reached`);
 const errors = results.filter((r) => r.error).length;
 if (errors) console.log(`errors: ${errors} (see apps/sim/transcripts.jsonl)`);

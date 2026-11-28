@@ -37,6 +37,12 @@ const TRANSCRIPTS_PATH = fileURLToPath(
 const MAX_TURNS = 10; // per side
 const MAX_TOOL_STEPS = 3; // LiveKit's default maxToolSteps for one reply
 
+// The buyer's budget is a hard limit: a finalize_deal above it is never
+// recorded. The buyer backs out instead.
+const OVER_BUDGET_RESULT =
+  "Rejected: the buyer can't pay that price and has backed out. No deal was recorded.";
+const OVER_BUDGET_LINE = "Sorry, that's more than I can pay. I'll pass.";
+
 /** The worker's opening instruction (apps/worker/index.ts, session.generateReply). */
 const greeting = (p: Product) =>
   `Answer the call briefly as the seller of the ${p.public.title} and ask how you can help.`;
@@ -46,6 +52,7 @@ export type EndReason =
   | "end_call"
   | "leaked end_call"
   | "turn limit"
+  | "over budget"
   | "error";
 
 export type SessionResult = {
@@ -169,6 +176,7 @@ export async function runSession(opts: {
 
       let endCall = false;
       let dealNow = false;
+      let overBudget = false;
       for (const call of r.toolCalls) {
         let output: string;
         if (call.name === FINALIZE_DEAL.name) {
@@ -182,6 +190,9 @@ export async function runSession(opts: {
             output = FINALIZE_DEAL_RESULT.alreadyDone;
           } else if (typeof price !== "number" || !Number.isFinite(price)) {
             output = "Error: price must be a number.";
+          } else if (price > budget) {
+            overBudget = true;
+            output = OVER_BUDGET_RESULT;
           } else {
             const res = finalizeDeal({
               product,
@@ -216,6 +227,12 @@ export async function runSession(opts: {
         });
       }
 
+      if (overBudget) {
+        buyerTurns++;
+        transcript.push({ who: "buyer", text: OVER_BUDGET_LINE });
+        ended = "over budget";
+        return;
+      }
       if (endCall) {
         ended = dealDone ? "deal" : "end_call";
         return;

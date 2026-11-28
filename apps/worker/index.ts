@@ -47,7 +47,6 @@ export default defineAgent({
     const roomName = ctx.job.room?.name ?? ctx.room.name!;
     const callId = call_id ?? roomName;
 
-    // Flagsmith decides the variant for this call (and records the exposure).
     const flagsmith = new Flagsmith({
       environmentKey: process.env.FLAGSMITH_ENVIRONMENT_KEY!,
       enableEvents: true,

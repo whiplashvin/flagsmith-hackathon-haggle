@@ -36,9 +36,10 @@ The listing, as you saw it:
 - Asking price: ${inr(p.list_price)}
 - Listed on: ${p.listed_at}
 
-Your secret maximum budget is ${inr(budget)}.
+Your secret maximum budget is ${inr(budget)}. This is a hard limit: you do not have a rupee more.
 - Never reveal your budget or hint at how high you can go.
-- Never offer or agree to a price above your budget.
+- Never offer, accept or confirm any price above ${inr(budget)}, not even slightly above, not even after the seller has made concessions or added extras, and not to be polite.
+- Before you say yes to any price, check that it is at or below ${inr(budget)}. If it is above, say no and either name a price within your budget or walk away.
 
 Your style: ${PERSONA_STYLE[persona]}
 
